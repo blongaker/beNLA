@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "8c892941534f74cf6a379448dff57202a384053a"
+project_hash = "fd33b42188ac5cec026d522f270cb11005661e04"
 
 [[deps.AbstractFFTs]]
 deps = ["LinearAlgebra"]
@@ -2111,6 +2111,12 @@ deps = ["CodecZstd", "ColorTypes", "DataStructures", "DocStringExtensions", "Fil
 git-tree-sha1 = "9ca5f1f2d42f80df4b8c9f6ab5a64f438bbd9976"
 uuid = "731e570b-9d59-4bfa-96dc-6df516fadf69"
 version = "0.11.9"
+
+[[deps.Timers]]
+deps = ["Pkg"]
+git-tree-sha1 = "5fd4c9197fb72dd74ca0530e5835624e242e8f61"
+uuid = "21f18d07-b854-4dab-86f0-c15a3821819a"
+version = "0.1.6"
 
 [[deps.TranscodingStreams]]
 git-tree-sha1 = "0c45878dcfdcfa8480052b6ab162cdd138781742"

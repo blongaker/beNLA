@@ -23,15 +23,7 @@ TODO: should the kernel function be vectorized or is this fine?
 """
 function build_kernel_matrix(kernelmat::KernelMatrix)
     d, N = size(kernelmat.pts)
-    K = zeros(N, N)
-    for i=1:N
-        for j=1:N
-            K[i,j] = kernelmat.kernel_function(
-                kernelmat.pts[:,i],
-                kernelmat.pts[:,j]
-            )
-        end
-    end
+    K = [kernelmat.kernel_function(kernelmat.pts[:,i], kernelmat.pts[:,j]) for i=1:N, j=1:N]
     return K
 end
 
@@ -49,14 +41,6 @@ function build_kernel_submatrix(
     col_inds::AbstractVector{<:Integer}
 )
     M = length(row_inds); N = length(col_inds)
-    K_sub = zeros(M, N)
-    for (j, id2) in enumerate(col_inds)
-        for (i, id1) in enumerate(row_inds)
-            K_sub[i,j] = kernelmat.kernel_function(
-                kernelmat.pts[:,id1],
-                kernelmat.pts[:,id2]
-            )
-        end
-    end
+    K_sub = [kernelmat.kernel_function(kernelmat.pts[:,row_inds[i]], kernelmat.pts[:,col_inds[j]]) for i=1:M, j=1:N]
     return K_sub
 end
